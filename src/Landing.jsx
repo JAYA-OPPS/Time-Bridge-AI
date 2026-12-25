@@ -59,7 +59,7 @@ export default function Landing({ start }) {
       ))}
       <section id="faq" className="band">
         <h3>FAQ</h3>
-        <details className="card"><summary>Where is my data kept?</summary><p>In this browser only. Clearing site data removes it.</p></details>
+        <details className="card"><summary>Where is my data kept?</summary><p>In the backend, in a JSON file on this computer.</p></details>
         <details className="card"><summary>Can I review before the date?</summary><p>Yes, you can record an outcome at any time.</p></details>
       </section>
     </div>

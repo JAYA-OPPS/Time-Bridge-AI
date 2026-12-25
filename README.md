@@ -1,27 +1,24 @@
-# Time-Bridge-AI
+# Time Bridge
 
-### Connect Today, Revisit Tomorrow!
+React (Vite) frontend with a Node.js + Express backend. Data is saved in `backend/data/capsules.json`.
 
-## About the Project
+## Run (two terminals)
 
-TimeBridge is a digital time capsule application that allows users to save their memories, photos, videos, and messages for the future.
+Terminal 1:
 
-Users can create capsules and unlock them on a selected future date.
+    cd backend
+    npm install
+    npm run dev
 
-## Technologies Used
+Terminal 2, from the project root:
 
-- React
-- Vite
-- JavaScript
-- CSS
-- AWS
+    npm install
+    npm run dev
 
-## Frontend Setup
+Open http://localhost:5173. The backend runs on http://localhost:5000.
+If Vite picks another port, change the CORS origin in `backend/server.js`.
 
-Install dependencies:
+## API
+GET, POST `/api/capsules` and GET, PATCH, DELETE `/api/capsules/:id`
 
-npm install
-
-Run the application:
-
-npm run dev
+For local use only: there is no login yet.

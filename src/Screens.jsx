@@ -56,10 +56,9 @@ export function NewCapsule({ add }) {
 
 function Capsule({ item, update, remove }) {
   const [editing, setEditing] = useState(false);
-  const save = e => {
+  const save = async e => {
     e.preventDefault();
-    update(item.id, Object.fromEntries(new FormData(e.target)));
-    setEditing(false);
+    if (await update(item.id, Object.fromEntries(new FormData(e.target)))) setEditing(false);
   };
   return (
     <article className="card">
