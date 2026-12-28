@@ -1,7 +1,7 @@
 const scrollTo = id => document.getElementById(id).scrollIntoView({ behavior: "smooth" });
 
 export const Logo = () => (
-  <a className="logo" href="#home"><span>⏳</span>Time<em>Bridge</em></a>
+  <a className="logo" href="#home"><img src="/favicon.svg" alt="" width="28" height="28" />Time<em>Bridge</em></a>
 );
 
 function Art() {

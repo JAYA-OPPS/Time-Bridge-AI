@@ -459,8 +459,9 @@ function parseAgentJson(raw) {
   }
 }
 
-export async function runAgentTurn({ userText, history = [], capsules = [], analytics }) {
-  const system = buildAgentSystemPrompt(capsules, analytics);
+export async function runAgentTurn({ userText, history = [], capsules = [], analytics, languageCode = "en-IN" }) {
+  const system = buildAgentSystemPrompt(capsules, analytics) +
+    ` Talk like a warm, natural voice assistant: answer the question directly, then ask at most one follow-up. For career confusion or goals, compare options fairly and suggest concrete next steps. Write the reply in the language the user used; if unclear, use ${languageCode}. Keep the same JSON format.`;
   const trimmedHistory = history
     .slice(-10)
     .filter(m => m && (m.role === "user" || m.role === "assistant") && m.content)
@@ -475,7 +476,7 @@ export async function runAgentTurn({ userText, history = [], capsules = [], anal
         { role: "system", content: system },
         ...trimmedHistory,
         { role: "user", content: userText }
-      ], { maxTokens: 1200 });
+      ], { maxTokens: 2000 });
       return { ...parseAgentJson(result.text), provider: result.provider, model: result.model };
     } catch (err) {
       lastErr = err;

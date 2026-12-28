@@ -94,7 +94,7 @@ async function handleAgentTurn(userText, clientHistory, languageCode = "en-IN", 
   const persisted = db.getChatHistory(12);
   const history = Array.isArray(clientHistory) && clientHistory.length ? clientHistory : persisted;
 
-  const turn = await runAgentTurn({ userText, history, capsules, analytics });
+  const turn = await runAgentTurn({ userText, history, capsules, analytics, languageCode });
   let reply = turn.reply;
   let created = false;
   let createdCapsule = null;

@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AiButton } from "./Ai.jsx";
 import SarvamTools from "./SarvamTools.jsx";
+import { askCoach } from "./api.js";
 
 const CATEGORIES = ["Technology", "Personal", "Career", "Society", "Other"];
 const LABEL = { pending: "Sealed", achieved: "Achieved", partial: "Partly true", missed: "Missed" };
@@ -89,6 +90,15 @@ export function NewCapsule({ add }) {
     confidence: 70,
     targetDate: ""
   });
+  const [auto, setAuto] = useState(true);
+  useEffect(() => {
+    if (!auto || !f.title || f.statement.length < 8 || !f.targetDate) return;
+    let stale = false;
+    const timer = setTimeout(() => {
+      askCoach("predict", f).then(r => !stale && setF(now => ({ ...now, confidence: r.confidence }))).catch(() => {});
+    }, 1500);
+    return () => { stale = true; clearTimeout(timer); };
+  }, [auto, f.title, f.statement, f.assumptions, f.category, f.targetDate]); // eslint-disable-line react-hooks/exhaustive-deps
   const bind = key => ({ value: f[key], onChange: e => setF({ ...f, [key]: e.target.value }) });
   const submit = e => {
     e.preventDefault();
@@ -110,7 +120,7 @@ export function NewCapsule({ add }) {
       <label>Your thoughts right now &amp; potential obstacles<textarea rows="2" placeholder="Why do you feel confident? What might make you procrastinate?" {...bind("assumptions")} /></label>
       <label>Category<select {...bind("category")}>{CATEGORIES.map(c => <option key={c}>{c}</option>)}</select></label>
       <label>Open on<input type="date" required min={today()} {...bind("targetDate")} /></label>
-      <label>Confidence: {f.confidence}%<input type="range" min="0" max="100" {...bind("confidence")} /></label>
+      <label>Confidence: {f.confidence}% {auto ? "(AI predicts once title, promise and date are filled)" : "(set by you)"}<input type="range" min="0" max="100" value={f.confidence} onChange={e => { setAuto(false); setF({ ...f, confidence: e.target.value }); }} /></label>
       <button className="btn">Seal capsule</button>
     </form>
   );

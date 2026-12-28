@@ -1,0 +1,28 @@
+[
+  {
+    "id": "TB-68022489-580b-4e1f-9e4b-ba61c1848289",
+    "title": "startup",
+    "category": "Career",
+    "statement": "i can make $100000 by 2030",
+    "assumptions": "i feel great and also nervous",
+    "confidence": 100,
+    "targetDate": "2030-02-04",
+    "createdAt": "2026-12-25T10:03:18.011Z",
+    "status": "pending",
+    "actualOutcome": "",
+    "evidence": ""
+  },
+  {
+    "id": "TB-929f9c56-b048-453a-a260-8103a10b821d",
+    "title": "learning python",
+    "category": "Technology",
+    "statement": "i want to learn python by feb 2027",
+    "assumptions": "i feel super excited",
+    "confidence": 100,
+    "targetDate": "2027-02-01",
+    "createdAt": "2026-12-25T09:59:35.901Z",
+    "status": "pending",
+    "actualOutcome": "",
+    "evidence": ""
+  }
+]

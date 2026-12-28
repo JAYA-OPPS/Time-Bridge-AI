@@ -1,13 +1,17 @@
+import { auth } from "./firebase.js";
 const API_ROOT = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 let visitorId = localStorage.getItem("visitorId");
 if (!visitorId) localStorage.setItem("visitorId", (visitorId = crypto.randomUUID()));
-const auth = () => ({ "X-Visitor-Id": visitorId });
+const authHeaders = async () => ({
+  "X-Visitor-Id": visitorId,
+  ...(auth?.currentUser && { Authorization: "Bearer " + await auth.currentUser.getIdToken() })
+});
 
 async function request(path, method = "GET", body) {
   const res = await fetch(API_ROOT + path, {
     method,
-    headers: { ...auth(), ...(body !== undefined && { "Content-Type": "application/json" }) },
+    headers: { ...(await authHeaders()), ...(body !== undefined && { "Content-Type": "application/json" }) },
     body: body !== undefined ? JSON.stringify(body) : undefined
   }).catch(() => {
     throw new Error("Cannot reach the backend. Is it running on port 5000?");
@@ -40,7 +44,7 @@ export async function sendVoice(blob) {
   const mime = (blob.type || "audio/webm").split(";")[0].trim() || "audio/webm";
   const res = await fetch(API_ROOT + "/api/ai/voice", {
     method: "POST",
-    headers: { ...auth(), "Content-Type": mime },
+    headers: { ...(await authHeaders()), "Content-Type": mime },
     body: blob
   }).catch(() => {
     throw new Error("Cannot reach the backend. Is it running on port 5000?");
@@ -53,9 +57,11 @@ export async function sendVoice(blob) {
 export const askSarvam = (path, body = {}) => request("/api/sarvam/" + path, "POST", body);
 export async function scanFile(file, language) {
   const res = await fetch(`${API_ROOT}/api/sarvam/scan?language=${language}`, {
-    method: "POST", headers: { ...auth(), "Content-Type": file.type }, body: file
+    method: "POST", headers: { ...(await authHeaders()), "Content-Type": file.type }, body: file
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || "Scan failed");
   return data;
 }
+
+export const askCoach = (path, body) => request("/api/coach/" + path, "POST", body);

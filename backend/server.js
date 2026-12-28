@@ -7,6 +7,8 @@ import sarvam from "./routes/sarvam.js";
 import { requireUser } from "./auth.js";
 import { getProviderStatus } from "./services/aiProviders.js";
 
+import coach from "./routes/coach.js";
+
 const app = express();
 app.set("trust proxy", 1);
 const PORT = Number(process.env.PORT) || 5000;
@@ -30,6 +32,7 @@ app.get("/", (req, res) => res.json({ message: "Time Bridge backend is running",
 app.get("/api/health", (req, res) => res.json({ ok: true, ai: getProviderStatus() }));
 app.use("/api", (req, res, next) => (req.path === "/health" ? next() : requireUser(req, res, next)));
 app.use("/api/capsules", capsules);
+app.use("/api/coach", coach);
 app.use("/api/sarvam", sarvam);
 app.use("/api/analytics", analytics);
 app.use("/api/ai", ai);
